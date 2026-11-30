@@ -30,7 +30,10 @@ export function resolveIds(patterns, dir = FX_DIR) {
     if (p.endsWith(".js")) p = relative(dir, resolve(p)).split(sep).join("/").replace(/\.js$/, "");
     const re = new RegExp("^" + p.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
     const hits = all.filter((id) => id === p || id.startsWith(p + "/") || re.test(id));
-    if (!hits.length) console.error(`no effect matches ${p}`);
+    if (!hits.length) {
+      console.error(`no effect matches ${p}`);
+      process.exitCode = 1;
+    }
     hits.forEach((h) => out.add(h));
   }
   return [...out];
