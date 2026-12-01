@@ -56,4 +56,4 @@ for (const id of resolveIds(ids)) {
     console.error(`${id}  FAILED: ${e.stack ?? e}`);
   }
 }
-process.exit(failed ? 1 : 0);
+if (failed) process.exitCode = 1;

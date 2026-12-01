@@ -1,7 +1,7 @@
 // Shared by the tools: find effects, render their frames, lay frames out, write PNG, GIF and MP4.
 
 import { readdirSync, existsSync, statSync, writeFileSync, mkdirSync } from "node:fs";
-import { join, dirname, relative, sep } from "node:path";
+import { join, dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import { createFrame, clearFrame, createFx, createAct, actBounds, actTiming, composite, painterFor, drawActor, stockActor, backdrop, actorAlphaOf } from "../../src/core/index.js";
@@ -27,10 +27,13 @@ export function allIds(dir = FX_DIR) {
 export function resolveIds(patterns, dir = FX_DIR) {
   const all = allIds(dir), out = new Set();
   for (let p of patterns) {
-    if (p.endsWith(".js")) p = relative(dir, p.startsWith("/") ? p : join(process.cwd(), p)).split(sep).join("/").replace(/\.js$/, "");
+    if (p.endsWith(".js")) p = relative(dir, resolve(p)).split(sep).join("/").replace(/\.js$/, "");
     const re = new RegExp("^" + p.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
     const hits = all.filter((id) => id === p || id.startsWith(p + "/") || re.test(id));
-    if (!hits.length) console.error(`no effect matches ${p}`);
+    if (!hits.length) {
+      console.error(`no effect matches ${p}`);
+      process.exitCode = 1;
+    }
     hits.forEach((h) => out.add(h));
   }
   return [...out];

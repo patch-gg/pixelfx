@@ -213,4 +213,4 @@ for (const id of ids) {
   if (errs.length || notes.length || ids.length < 40) console.log(`${tag}  ${id}${[...errs, ...notes].map((s) => "\n      " + s).join("")}`);
 }
 console.log(`\n${ids.length} effects: ${ids.length - fails} pass, ${fails} fail, ${warns} with warnings`);
-process.exit(fails ? 1 : 0);
+if (fails) process.exitCode = 1;
