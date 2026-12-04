@@ -121,7 +121,8 @@ export function create(o) {
   // every particle is gone by the end
   const spawn = (k, x, y, vx, vy, life, ...rest) => ps.spawn(k, x, y, vx, vy, Math.min(life, meta.duration - 0.05 - t), ...rest);
   const word = spell(o.text), BASE = TY + 14, X0 = -word.w;
-  const lets = word.letters.filter((L) => L.g).map((L, i) => ({ g: L.g, w: L.w, cx: X0 + (L.x + L.w / 2) * 2, born: DROP + i * STAG, pop: EXIT + i * 0.04, off: -18, v: 60, sq: 0, flash: 0, on: false, landed: false, rest: false, burst: false }));
+  // Stagger visible letters in reading order, keeping their visual x positions.
+  const lets = word.letters.filter((L) => L.g).sort((a, b) => a.logicalIndex - b.logicalIndex).map((L, i) => ({ g: L.g, w: L.w, cx: X0 + (L.x + L.w / 2) * 2, born: DROP + i * STAG, pop: EXIT + i * 0.04, off: -18, v: 60, sq: 0, flash: 0, on: false, landed: false, rest: false, burst: false }));
   const right = X0 + word.w * 2;
   // sparkles that pop round the title one after another
   const sats = Array.from({ length: 8 }, (_, i) => {
