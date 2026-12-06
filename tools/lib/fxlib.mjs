@@ -263,6 +263,6 @@ export function writeVideo(file, r, k, { loops = 1 } = {}) {
 
 export function save(file, buf) {
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, typeof buf === "string" ? buf : buf);
+  writeFileSync(file, buf);
   return file;
 }

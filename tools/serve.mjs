@@ -15,8 +15,15 @@ const TYPES = {
 };
 
 createServer(async (req, res) => {
-  let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  let path;
+  try {
+    path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  } catch {
+    return res.writeHead(400).end("bad request");
+  }
   if (path === "/") return res.writeHead(302, { location: "/gallery/" }).end();
+  // no dot-segments or hidden files (.git, .env, ..): they are never part of the gallery
+  if (path.split("/").some((seg) => seg.startsWith("."))) return res.writeHead(403).end();
   if (path.endsWith("/")) path += "index.html";
   const file = normalize(join(ROOT, path));
   if (!file.startsWith(ROOT + sep)) return res.writeHead(403).end();
@@ -26,4 +33,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end("not found");
   }
-}).listen(PORT, () => console.log(`gallery: http://localhost:${PORT}/gallery/`));
+}).listen(PORT, "127.0.0.1", () => console.log(`gallery: http://127.0.0.1:${PORT}/gallery/`));

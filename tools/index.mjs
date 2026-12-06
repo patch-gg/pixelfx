@@ -9,12 +9,19 @@ import { ROOT, FX_DIR, allIds, loadEffect } from "./lib/fxlib.mjs";
 import { categories } from "../src/fx/categories.js";
 
 const metas = [];
+let skipped = 0;
 for (const id of allIds()) {
   try {
     metas.push({ id, ...(await loadEffect(id)).meta });
   } catch (e) {
+    skipped++;
     console.error(`skipping ${id}: ${String(e.message ?? e).split("\n")[0]}`);
   }
+}
+if (skipped) {
+  // a registry built from a partial set would silently drop effects: stop before writing anything
+  console.error(`${skipped} effect(s) skipped; nothing written.`);
+  process.exit(1);
 }
 const ids = metas.map((m) => m.id);
 const order = new Map(categories.map((c, i) => [c.id, i]));
