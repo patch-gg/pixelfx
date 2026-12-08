@@ -1,0 +1,21 @@
+{
+  "name": "pixelfx",
+  "interface": {
+    "displayName": "pixelfx skills marketplace"
+  },
+  "plugins": [
+    {
+      "name": "pixelfx",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Coding",
+      "description": "Pixel art effects and sprite animations as code: find, recolor, export and author effects with the pixelfx library."
+    }
+  ]
+}

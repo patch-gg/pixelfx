@@ -5,10 +5,17 @@
 //   node tools/check.mjs              every effect
 //   node tools/check.mjs fire ui/level-up
 
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { shortfall } from "../src/core/rig.js";
 import { resolveIds, allIds, loadEffect } from "./lib/fxlib.mjs";
 import { createFrame, clearFrame, painterFor, createFx, createAct, poseAt, stockActor, resolveOptions, Painter, BACKDROPS } from "../src/core/index.js";
+
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+for (const manifest of [".claude-plugin/plugin.json", ".codex-plugin/plugin.json"]) {
+  const plugin = JSON.parse(readFileSync(new URL(`../${manifest}`, import.meta.url), "utf8"));
+  assert.equal(plugin.version, version, `${manifest} version must match package.json (${version})`);
+}
 
 const ids = process.argv.slice(2).length ? resolveIds(process.argv.slice(2)) : allIds();
 const M = 24; // margin around the canvas, to catch pixels drawn outside it

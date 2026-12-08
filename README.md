@@ -6,7 +6,7 @@
 
 **<!-- count -->244<!-- /count --> pixel art effects and animations, every one a small piece of code.** Fire,
 explosions, magic, weather, UI, pickups, critters and more. Play them live, recolor and mirror them, drop them into
-a browser game, or export sprite sheets for any engine. Plus a Claude Code skill that makes new ones the way a
+a browser game, or export sprite sheets for any engine. Plus an agent skill that makes new ones the way a
 picky pixel artist would: draft, render, look, refine.
 
 Every effect that involves a character is **acted out**: he winds up, lets go, freezes on contact and recovers, and a
@@ -16,7 +16,7 @@ It's also a block on Patch: [play pixelfx on Patch](https://patch.gg/patch/pixel
 palette, and start a browser game from it.
 
 **[open the gallery](https://patch-gg.github.io/pixelfx/)** · [catalog](docs/CATALOG.md) · [acting](#acting) ·
-[the skill](#the-skill) · [make your own](#make-your-own) · [publish it on patch](#publish-it-on-patch) ·
+[agent skills](#agent-skills-marketplace) · [make your own](#make-your-own) · [publish it on patch](#publish-it-on-patch) ·
 [how it works](#how-it-works)
 
 The method is [Hugo Duprez](https://x.com/HugoDuprez)'s, from [How to make (good) pixel art effects with
@@ -151,16 +151,26 @@ wherever he goes: each pixel of a pose knows which pixel of the standing body it
 The body is yours to use too: `skeleton(pose)` gives you every joint of a pose in 3D, to hang your own things on, and
 `posedParts(pose)` gives you each part drawn on its own.
 
-## the skill.
+## agent skills marketplace.
 
-The `pixelfx` skill teaches Claude Code to find, use, export and make effects. Install it as a plugin:
+Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+Add the marketplace, then install `pixelfx@pixelfx` (any agent that reads that file). Codex and Claude Code can use the same repo:
+
+**Codex**
+
+```
+codex plugin marketplace add patch-gg/pixelfx
+codex plugin add pixelfx@pixelfx
+```
+
+**Claude Code**
 
 ```
 /plugin marketplace add patch-gg/pixelfx
 /plugin install pixelfx@pixelfx
 ```
 
-or copy `skills/pixelfx` into `~/.claude/skills/`. Then ask for what you want:
+Or copy `skills/pixelfx` into your agent's skills directory. Then ask for what you want:
 
 - "Add a frost nova to my mage's ultimate."
 - "Make five takes on a coin pickup sparkle and show me the best two."

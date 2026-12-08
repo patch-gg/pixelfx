@@ -1,0 +1,41 @@
+{
+  "name": "pixelfx",
+  "version": "0.3.1",
+  "description": "Pixel art effects and animations as code: a library of ready-made effects in 21 categories, sprite sheet export for any engine, and a skill that makes new effects by drafting, rendering, looking and refining.",
+  "author": {
+    "name": "Patch",
+    "url": "https://patch.gg"
+  },
+  "homepage": "https://github.com/patch-gg/pixelfx",
+  "repository": "https://github.com/patch-gg/pixelfx",
+  "license": "MIT",
+  "keywords": [
+    "pixel-art",
+    "vfx",
+    "effects",
+    "animation",
+    "sprite-sheet",
+    "gamedev",
+    "canvas",
+    "godot",
+    "unity",
+    "phaser",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "pixelfx",
+    "shortDescription": "Pixel art effects as code",
+    "longDescription": "pixelfx is a library of pixel art effects and animations, every one a small piece of code. Play them live, recolor and mirror them, drop them into a browser game, or export sprite sheets for Godot, Unity, Phaser and other engines. Effects with a character are acted out: wind-up, freeze on contact, recovery. The bundled skill teaches an agent to search the catalog, render contact sheets, export sheets, and draft new effects with a look-and-refine loop grounded in docs/AUTHORING.md and the repo tools (render, list, check, act, new).",
+    "developerName": "Patch",
+    "category": "Coding",
+    "websiteURL": "https://patch-gg.github.io/pixelfx/",
+    "supportURL": "https://github.com/patch-gg/pixelfx/issues",
+    "logo": "./assets/pixelfx-logo.png",
+    "defaultPrompt": [
+      "Find a frost nova style ice effect, render it, and show me the contact sheet.",
+      "Export ice/frost-nova as a sprite sheet for Godot.",
+      "Draft three takes on a coin pickup sparkle and help me pick the best."
+    ]
+  }
+}
