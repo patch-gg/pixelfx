@@ -7,12 +7,25 @@
 
 import { readFileSync } from "node:fs";
 import { shortfall } from "../src/core/rig.js";
-import { resolveIds, allIds, loadEffect } from "./lib/fxlib.mjs";
+import { resolveIds, allIds, loadEffect, canvas } from "./lib/fxlib.mjs";
 import { createFrame, clearFrame, painterFor, createFx, createAct, poseAt, stockActor, resolveOptions, Painter, BACKDROPS } from "../src/core/index.js";
 
 const ids = process.argv.slice(2).length ? resolveIds(process.argv.slice(2)) : allIds();
 const M = 24; // margin around the canvas, to catch pixels drawn outside it
 let fails = 0, warns = 0;
+
+// paste keeps straight alpha: half white over clear stays white, half blue over half red blends by output alpha
+{
+  const img = canvas(3, 1, [0, 0, 0, 0]);
+  img.data.set([255, 0, 0, 128], 4);
+  img.data.set([9, 9, 9, 0], 8);
+  img.paste(new Uint8ClampedArray([255, 255, 255, 128, 0, 0, 255, 128, 0, 0, 0, 0]), 3, 1, 0, 0);
+  const want = [[255, 255, 255, 128], [85, 0, 170, 192], [0, 0, 0, 0]];
+  want.forEach((px, i) => {
+    const got = [...img.data.slice(i * 4, i * 4 + 4)];
+    if (got.join() !== px.join()) { fails++; console.error(`paste pixel ${i}: got ${got}, want ${px}`); }
+  });
+}
 
 function drawAt(fx, t, frame, opts) {
   const { mod, meta } = fx, p = painterFor(clearFrame(frame));

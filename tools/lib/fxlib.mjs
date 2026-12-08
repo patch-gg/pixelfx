@@ -169,8 +169,9 @@ export function canvas(w, h, fill = [12, 11, 16, 255]) {
           if (tx < 0 || tx >= w) continue;
           const s = (yy * sw + xx) * 4, d = (ty * w + tx) * 4;
           const sa = src[s + 3] / 255, da = data[d + 3] / 255, oa = sa + da * (1 - sa);
-          if (oa === 0) { data[d + 3] = 0; continue; }
-          for (let c = 0; c < 3; c++) data[d + c] = (src[s + c] * sa + data[d + c] * da * (1 - sa)) / oa;
+          if (oa === 0) { data[d] = data[d + 1] = data[d + 2] = data[d + 3] = 0; continue; }
+          const inv = 1 / oa;
+          for (let c = 0; c < 3; c++) data[d + c] = (src[s + c] * sa + data[d + c] * da * (1 - sa)) * inv;
           data[d + 3] = oa * 255;
         }
       }
